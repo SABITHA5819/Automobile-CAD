@@ -11,6 +11,7 @@ function App() {
   const [activeDesign, setActiveDesign] = useState(null)
   const [steps, setSteps] = useState([])
   const [comments, setComments] = useState([])
+  const [preview, setPreview] = useState("")
 
   const headers = { Authorization: `Bearer ${token}` }
 
@@ -26,6 +27,21 @@ function App() {
     const res = await axios.get(`${API}/designs`)
     setDesigns(res.data)
   }
+  const handleImageChange = (event) => {
+
+  const file = event.target.files[0]
+
+  if (file) {
+
+    const reader = new FileReader()
+
+    reader.onload = (e) => {
+      setPreview(e.target.result)
+    }
+
+    reader.readAsDataURL(file)
+  }
+}
 
   async function fetchDesignDetail(id) {
     const [d, s, c] = await Promise.all([
@@ -55,6 +71,15 @@ function App() {
         <span style={{fontSize:13}}>{user.name} ({user.role})</span>
         <button onClick={logout} style={navBtn}>Logout</button>
       </nav>
+      <input
+  type="file"
+  accept="image/*"
+  onChange={handleImageChange}
+/>
+
+{preview && (
+  <img src={preview} width="300" />
+)}
 
       {page==='home' && <GalleryPage designs={designs} onView={fetchDesignDetail} user={user} />}
       {page==='post' && <PostDesignPage API={API} headers={headers} user={user} onDone={()=>{fetchDesigns();setPage('home')}} />}

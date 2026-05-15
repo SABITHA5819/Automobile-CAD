@@ -195,3 +195,6 @@ app.post('/upload', auth, upload.single('file'), (req, res) => {
 app.get('/', (req, res) => res.send('ALS Backend is running!'));
 
 app.listen(5000, () => console.log('Server running on port 5000'));
+
+
+
